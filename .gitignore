@@ -2,6 +2,15 @@ analyse/Accelerometre/*
 analyse/Audio/*
 analyse/DataSetsAnalyse/*
 
+analyse/audio-uploads-1min20-normal/*
+analyse/audio-uploads-2min20-friction-piston-sur-chambre/*
+analyse/audio-uploads-6min20-friction-piston-sur-chambre/*
+analyse/audio-uploads-6min20-normal/*
+analyse/DataSetsAnalyse/*
+analyse/analyse-uploads-1min20-normal/*
+
+*.DS_Store
+
 # Created by gitignore.online Generator
 # Date: 2026-10-27
 
