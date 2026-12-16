@@ -127,7 +127,10 @@ int Accelerometer::initializeAccelerometer(int& address) {
         return -1;
     }
 
-    if (!writeRegister(0x2A, 0x00) || !writeRegister(0x2A, 0x19)) {
+    if (!writeRegister(0x2A, 0x00) ||  // Mise en veille
+        !writeRegister(0x0E, 0x01) ||  // Plage ±4 g
+        !writeRegister(0x2A, 0x19)) 
+    { // Activation à 100 Hz {
         std::cerr << "[ACCEL] Failed to configure control registers: "
                   << std::strerror(errno) << '\n';
         close(i2c_fd);
@@ -154,7 +157,7 @@ bool Accelerometer::readAcceleration(double& x, double& y, double& z) {
         if (value & 0x800) {
             value -= 4096;
         }
-        *axes[i] = value / 1024.0;
+        *axes[i] = value / 512.0;
     }
 
     return true;
@@ -210,7 +213,7 @@ void Accelerometer::run() {
                              std::to_string(z) + "\n";
         }
 
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
 
     pushCurrentChunk();
