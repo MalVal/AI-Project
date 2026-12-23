@@ -32,10 +32,20 @@ def arguments(mode):
         parser.error(f"Aucun WAV dans {source}")
     if args.limite is not None and args.limite < 1:
         parser.error("--limite doit être positive")
-    groupe = dossier.relative_to(ACQUISITIONS) if dossier.is_relative_to(ACQUISITIONS) else dossier.name
+    fichiers = fichiers[:args.limite]
+    groupe = dossier.relative_to(ACQUISITIONS) if dossier.is_relative_to(ACQUISITIONS) else Path(dossier.name)
+    if mode == "ia":
+        if args.sortie:
+            return fichiers, args.sortie / "PNG", args.sortie / "NPZ"
+        dossier_ia = BASE / "images" / "ia"
+        if groupe.parts[:1] == ("phase-4",):
+            phase = dossier_ia / "phase-4"
+            serie = Path(*groupe.parts[1:])
+            return fichiers, phase / "PNG" / serie, phase / "NPZ" / serie
+        return fichiers, dossier_ia / groupe, dossier_ia / groupe / "NPZ"
     sortie = args.sortie or BASE / "images" / mode / groupe
     sortie.mkdir(parents=True, exist_ok=True)
-    return fichiers[:args.limite], sortie
+    return fichiers, sortie
 
 
 def numero(nom):
@@ -82,7 +92,7 @@ def spectres(wav):
                                                 noverlap=taille // 2, nfft=1024)
     _, psd = signal.welch(audio, fs, nperseg=taille, nfft=1024)
     bande = freq <= 5000
-    return fs, len(audio) / fs, freq[bande], puissance[bande], psd[bande]
+    return fs, len(audio) / fs, freq[bande], temps, puissance[bande], psd[bande]
 
 
 def db(puissance):
