@@ -1,0 +1,13 @@
+# Dependances Python pour la partie IA (Python 3.11 recommande)
+# Pour le support GPU NVIDIA (CUDA 12.4) sous Windows, installer PyTorch avec :
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+
+numpy>=1.26
+scipy>=1.11
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+pillow>=10.0
+ipykernel>=6.29
+jupyter>=1.0

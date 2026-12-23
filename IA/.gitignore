@@ -5,5 +5,14 @@ Spectogramme/
 Spectrogramme/
 DataSetsAnalyse/
 Audio/
+dataset_phase4/
+models/
+results/
 *.png
 *.wav
+*.npy
+*.npz
+*.pt
+*.pth
+*.joblib
+*.csv
