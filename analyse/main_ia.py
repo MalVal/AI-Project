@@ -1,4 +1,3 @@
-"""Images audio sans annotations, à dimensions et couleurs constantes."""
 from matplotlib.figure import Figure
 
 from signaux import arguments, db, spectres

@@ -1,4 +1,3 @@
-"""Lecture des acquisitions et calculs communs aux deux exports."""
 import argparse
 import re
 from collections import Counter

@@ -1,4 +1,3 @@
-"""Rapports annotés par segment et synthèse de l'acquisition."""
 import numpy as np
 from matplotlib.figure import Figure
 
