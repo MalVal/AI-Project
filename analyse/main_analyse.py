@@ -56,7 +56,7 @@ def main():
     duree_totale = 0
     somme_psd = 0
     for wav, csv in associer(fichiers):
-        fs, duree, freq, puissance, psd = spectres(wav)
+        fs, duree, freq, _, puissance, psd = spectres(wav)
         mesures = lire_accel(csv)
         rapport(segments / f"{wav.stem}.png", wav.stem, fs, duree, freq,
                 puissance, psd, mesures)
